@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Documentation Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div id="main-header">
+            <div class="brand-mark">C</div>
+            <h1>Congeticket</h1>
+        </div>
+        <div id="secondary-header">
+            <button class="header-button" id="dashboard-button">
+                Dashboard
+            </button>
+            <button class="header-button" id="tickets-button">
+                Tickets
+            </button>
+            <button class="header-button" id="add-report-button">
+                Add Report
+            </button>
+        </div>
+    </header>
+
+    <main id="main-body">
+        <div id="main-page">
+            <section class="page-intro">
+                <h2>Warehouse documentation tracker</h2>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="summary-card">
+                    <span class="card-label">Open Tickets</span>
+                    <strong id="open-ticket-count">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="card-label">Pending Review</span>
+                    <strong>0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="card-label">Completed</span>
+                    <strong>0</strong>
+                </article>
+            </section>
+
+            <section class="tickets-view" id="tickets-view" hidden>
+                <div class="tickets-header">
+                    <div>
+                        <p class="eyebrow">Tickets</p>
+                        <h2>Submitted Reports</h2>
+                    </div>
+                </div>
+
+                <div class="empty-tickets" id="empty-tickets">
+                    <h3>No tickets yet</h3>
+                    <p>Submitted reports will show here as small ticket summaries.</p>
+                </div>
+
+                <div class="ticket-list" id="ticket-list"></div>
+            </section>
+
+            <section class="report-template" id="report-template" hidden>
+                <div class="template-header">
+                    <div>
+                        <p class="eyebrow">New report</p>
+                        <h2>Add Report</h2>
+                    </div>
+                    <span class="template-status">Draft</span>
+                </div>
+
+                <div class="template-body">
+                    <label>
+                        Report title
+                        <select id="report-title">
+                            <option value="">Choose report</option>
+                            <option value="Inventory Issues">Inventory Issues</option>
+                            <option value="Order Fulfillment">Order Fulfillment</option>
+                            <option value="Equipment Issues">Equipment Issues</option>
+                            <option value="Receiving Issues">Receiving Issues</option>
+                            <option value="Facility/Safety Issues">Facility/Safety Issues</option>
+                        </select>
+                    </label>
+                    <label>
+                        Problem level
+                        <select id="problem-level">
+                            <option value="">Choose problem level</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </label>
+                    <div class="recipients-field">
+                        <div class="recipients-label-row">
+                            <label for="primary-report-email">Send to email</label>
+                            <button class="add-recipient-button" id="add-recipient-button" type="button">+</button>
+                        </div>
+                        <input class="report-email" id="primary-report-email" type="email" placeholder="name@example.com">
+                    </div>
+                    <div class="extra-recipients" id="extra-recipients"></div>
+                    <label>
+                        Report notes
+                        <textarea id="report-notes" rows="7" placeholder="Add the report details here"></textarea>
+                    </label>
+                    <button class="submit-report-button" id="submit-report-button" type="button">Add</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
